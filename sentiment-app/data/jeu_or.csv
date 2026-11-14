@@ -1,0 +1,21 @@
+text,attendu,difficulte,erreur_connue
+"Commande reçue en deux jours, emballage soigné",POSITIVE,,vocabulaire non reconnu
+"Pas déçu du tout, je recommande",POSITIVE,négation,négation mal comprise
+"Arrivé cassé, bravo le transporteur",NEGATIVE,ironie,
+"Livraison rapide et service très agréable",POSITIVE,,
+"Colis perdu, personne ne me répond",NEGATIVE,,
+"Excellent produit, je suis ravi",POSITIVE,,
+"J'ai reçu un produit inutilisable",NEGATIVE,,
+"Très bonne qualité et service efficace",POSITIVE,,
+"Je regrette profondément cet achat",NEGATIVE,,
+"Commande impeccable et conforme",POSITIVE,,
+"Ce téléphone fonctionne plutôt bien malgré le prix",POSITIVE,mitigé,
+"Le service est lent mais le produit est correct",NEGATIVE,mitigé,
+"Merci pour ce désastre",NEGATIVE,ironie,ironie mal comprise
+"Je ne recommande absolument pas",NEGATIVE,négation,
+"Service rapide et vendeur aimable",POSITIVE,,
+"L'application répond lentement et bloque souvent",NEGATIVE,autre domaine,
+"La livraison est parfaite, rien à redire",POSITIVE,,
+"Une qualité lamentable et un emballage cassé",NEGATIVE,,
+"Je suis satisfait du service",POSITIVE,,contexte lexical ambigu
+"Très mauvaise qualité et commande décevante",NEGATIVE,,

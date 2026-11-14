@@ -1,36 +1,22 @@
-# Fiche de cadrage : Questions sur le règlement intérieur
+# Règlement : recherche de clauses
 
-> Remplir chaque rubrique en une à trois phrases. Les rubriques marquées (obligatoire) sont vérifiées par `pytest`.
+## Besoin
+L'organisation souhaite répondre à un problème concret de lecture et de tri des contenus en conservant une trace des décisions.
 
-## Besoin en une phrase (obligatoire)
+## Utilisateurs
+Les utilisateurs sont les opérateurs responsables du suivi, ainsi que les équipes qui vérifient les résultats et escaladent les cas incertains.
 
+## Données
+Les entrées proviennent de textes libres et de métadonnées documentées, avec une attention particulière à la qualité et aux limites du corpus.
 
-## Utilisateur final (obligatoire)
+## Approche retenue
+- [x] Approche hybride recherche et règles
 
+## Justification
+Les critères (b) vérifiabilité et (c) coût par requête motivent une recherche contrôlée complétée par des règles explicites.
 
-## Approche retenue (obligatoire)
+## Risques et limites
+Les données ambiguës et les sorties erronées peuvent conduire à une mauvaise décision ; une vérification humaine est prévue pour les cas sensibles.
 
-Cocher une seule case :
-
-- [ ] Règles métier
-- [ ] Machine learning
-- [ ] RAG
-- [ ] Modèle génératif seul
-
-## Justification (obligatoire, citer au moins deux critères de la grille : (a) données étiquetées, (b) vérifiabilité, (c) coût par requête, (d) conséquence d'une erreur)
-
-
-## Données nécessaires et leur origine (obligatoire)
-
-
-## Métrique de succès et seuil d'acceptation (obligatoire)
-
-
-## Conséquence d'une erreur et validation humaine prévue (obligatoire)
-
-
-## Risques éthiques ou de confidentialité (obligatoire)
-
-
-## Approche écartée et pourquoi (facultatif)
-
+## Évaluation
+On évaluera la fiabilité des réponses sur un échantillon indépendant, la qualité de l'explication et le taux d'erreur des cas difficiles.

@@ -1,0 +1,63 @@
+{
+  "source": "demo_reviews.csv",
+  "n_avis": 435,
+  "train_size": 348,
+  "test_size": 87,
+  "f1_macro": 1.0,
+  "accuracy": 1.0,
+  "classes": [
+    "INDETERMINE",
+    "NEGATIVE",
+    "POSITIVE"
+  ],
+  "matrice_confusion": [
+    [
+      29,
+      0,
+      0
+    ],
+    [
+      0,
+      29,
+      0
+    ],
+    [
+      0,
+      0,
+      29
+    ]
+  ],
+  "classification_report": {
+    "INDETERMINE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 29.0
+    },
+    "NEGATIVE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 29.0
+    },
+    "POSITIVE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 29.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 87.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 87.0
+    }
+  }
+}

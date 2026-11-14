@@ -1,0 +1,17 @@
+sentiment-app 1.0.0
+====================
+
+Cette application classe un avis en français comme positive, negative ou indeterminate.
+Le programme inclut son propre Python et fonctionne sans installation Python séparée.
+
+Ouvrez un terminal puis utilisez :
+
+  sentiment "Livraison rapide, très satisfait"
+  sentiment --json "Colis abîmé, service client injoignable"
+  sentiment --version
+
+Une confiance faible ou un avis neutre peut produire l'étiquette indeterminate.
+Le score est une estimation, pas une garantie. Le modèle est un modèle de démonstration
+et ne doit pas servir seul à prendre des décisions importantes.
+
+Pour désinstaller, utilisez Paramètres > Applications > sentiment-app.

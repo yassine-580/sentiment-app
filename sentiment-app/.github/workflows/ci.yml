@@ -1,0 +1,22 @@
+name: CI sentiment-app
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer les dépendances
+        run: pip install -r requirements-dev.txt
+      - name: Entraîner le modèle localement
+        run: |
+          python src/make_demo.py
+          python src/train.py
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy api
+      - name: Tests et couverture
+        run: python -m pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
