@@ -51,3 +51,7 @@ python -m pytest -q
 ```
 
 Consultez le [README du projet](./sentiment-app/README.md) pour les détails sur l'entraînement, l'évaluation et les limites du modèle.
+
+## TP6 — Docker et Compose
+
+- [TP6 — Docker et Compose](./sentiment-app/docs/RAPPORT_TP6.md)

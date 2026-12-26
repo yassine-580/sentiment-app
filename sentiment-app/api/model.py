@@ -1,14 +1,23 @@
-"""Applique les règles métier et le seuil d'abstention."""
+"""Règles métier et seuil d'abstention de l'API."""
 from typing import Literal, TypedDict
-from src.predict import predict
-SEUIL_ABSTENTION=0.60
-class Verdict(TypedDict):
-    label:Literal['POSITIVE','NEGATIVE','INDETERMINE']
-    score:float
-    text:str
 
-def classifier(text:str)->Verdict:
-    p=predict(text)
-    label:Literal['POSITIVE','NEGATIVE','INDETERMINE']=(
-        'INDETERMINE' if p['label']=='INDETERMINE' or p['score']<SEUIL_ABSTENTION else p['label'])
-    return {'label':label,'score':p['score'],'text':p['text']}
+from src import predict as prediction
+
+SEUIL_ABSTENTION = 0.60
+Label = Literal["POSITIVE", "NEGATIVE", "INDETERMINE"]
+
+
+class Verdict(TypedDict):
+    label: Label
+    score: float
+    text: str
+
+
+def load_model():
+    return prediction.charger_modele()
+
+
+def classifier(text: str) -> Verdict:
+    resultat = prediction.predict(text)
+    label: Label = "INDETERMINE" if resultat["score"] < SEUIL_ABSTENTION else resultat["label"]
+    return {"label": label, "score": resultat["score"], "text": resultat["text"]}

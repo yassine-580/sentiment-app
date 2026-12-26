@@ -16,3 +16,4 @@ installateur/build/
 installateur/Output/
 !/models/metrics.json
 !/data/jeu_or.csv
+mlruns/
