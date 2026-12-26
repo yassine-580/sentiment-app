@@ -47,27 +47,26 @@ python -m rag.eval
 python -m pytest -q tests/test_rag.py
 ```
 
-Le corpus contient 14 passages répartis dans trois fiches de révision synthétisant les TP 5 à 7. Le jeu de 17 questions comprend 11 questions issues du corpus et 6 hors sujet. `--recherche` mesure le rappel et les scores extrêmes. L’évaluation complète mesure aussi la justesse des références, la présence des mots-clés et l’abstention. Si les scores du cours et hors corpus se chevauchent, choisir un seuil qui ne filtre pas les questions utiles sur cet échantillon, puis évaluer le rôle des citations et de la consigne. La valeur initiale est `0.60`.
+Le corpus contient 14 passages répartis dans trois fiches de révision synthétisant les TP 5 à 7. Le jeu de 17 questions comprend 11 questions issues du corpus et 6 hors sujet. `--recherche` mesure le rappel et les scores extrêmes. L’évaluation complète mesure aussi la justesse des références, la présence des mots-clés et l’abstention. Si les scores du cours et hors corpus se chevauchent, choisir un seuil qui ne filtre pas les questions utiles sur cet échantillon, puis évaluer le rôle des citations et de la consigne. Le seuil utilisé est `0.63`. L’index encode le titre de section avec le texte du passage, tandis que les citations restent vérifiées à partir du texte original.
 
 ## Résultats vérifiés
 
-La suite RAG réussit les 26 tests sur le runner Ubuntu, dont la persistance et la mise à jour d’un index Chroma réel. Granite produit des embeddings de 384 dimensions. Deux ingestions successives aboutissent à 14 passages, avec zéro troncature à l’encodage.
+Sur le runner Ubuntu, la suite complète compte **128 tests réussis**, 5 ignorés et 4 échecs attendus. Les tests incluent la persistance d’un index Chroma réel et la correction d’une citation lors de la seconde tentative. Granite produit des embeddings de 384 dimensions. Deux ingestions successives aboutissent à 14 passages, sans troncature à l’encodage.
 
-| Indicateur | Mesuré | Cible du TP |
-| --- | ---: | ---: |
-| Rappel@4 sur les questions du cours | 10/11 (90,9 %) | — |
-| Exactitude des citations | 8/11 (72,7 %) | 80 % |
-| Fidélité aux mots-clés | 7/11 (63,6 %) | 70 % |
-| Abstention hors corpus | 6/6 (100 %) | 80 % |
+| Indicateur | Première mesure | Après correction | Cible du TP |
+| --- | ---: | ---: | ---: |
+| Rappel@4 sur les questions du cours | 10/11 (90,9 %) | 11/11 (100 %) | — |
+| Exactitude des citations | 8/11 (72,7 %) | 11/11 (100 %) | 80 % |
+| Fidélité aux mots-clés | 7/11 (63,6 %) | 10/11 (90,9 %) | 70 % |
+| Abstention hors corpus | 6/6 (100 %) | 6/6 (100 %) | 80 % |
 
-Sur ces 17 questions, le plus petit score de tête pour une question du cours vaut `0,6977` et le plus grand score hors sujet vaut `0,5995`. Le seuil de `0,60` est conservé après mesure et laisse les 11 questions du cours atteindre Ollama. Cet écart est propre au jeu testé.
+Le plus petit score de tête pour une question du cours vaut `0,6928` et le plus grand score hors corpus vaut `0,5817`. Sur ce jeu, le seuil de `0,63` laisse les 11 questions du cours atteindre Ollama et filtre les 6 questions hors corpus. La réponse sur le modèle monté donne son chemin `/models`, mais omet la mention « lecture seule ». [Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51931820027/job/160562333087).
 
-La section qui contient l’adresse interne de Streamlit ne figure pas parmi les quatre passages du cas correspondant. Deux citations ont été rejetées, pour la question sur Streamlit et celle sur la vérification des citations. Le modèle s’est aussi abstenu sur la question relative à la couche pip, bien qu’un passage attendu ait été retrouvé. [Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51929100201/job/160553775708).
 
 ## Questions
 
 1. **Modèle local.** Le téléchargement initial utilise Internet. Ensuite le client pointe vers une adresse de boucle locale, désactive les proxys et les redirections, et lit les embeddings depuis le cache. Un service hébergé recevrait les requêtes et les passages transmis, avec une politique et un lieu de traitement propres au prestataire.
-2. **JSON.** Pydantic vérifie la forme, les champs obligatoires, les bornes et la cohérence de l’abstention. La seconde tentative reçoit les erreurs de validation. Limiter à deux tentatives borne leur coût et leur latence.
+2. **JSON.** Pydantic vérifie la forme, les champs obligatoires, les bornes et la cohérence de l’abstention. La seconde tentative reçoit les erreurs de validation JSON ou une demande de corriger les citations si aucune n’est vérifiable. Limiter à deux tentatives borne leur coût et leur latence.
 3. **Seuil.** Une question hors corpus peut obtenir une forte similarité par le vocabulaire. Il faut mesurer le chevauchement des scores et contrôler aussi les extraits utilisés.
 4. **Documents non fiables.** Les commentaires HTML sont retirés avant l’indexation. Le texte visible reste dans les documents et est présenté comme donnée au modèle. L’accès au corpus est limité aux documents approuvés. Le test défensif vérifie ces propriétés et le refus des citations fabriquées.
 5. **Confidentialité.** Questions, extraits et vecteurs restent sur le poste. L’index Chroma est local et sa télémétrie désactivée. Les extraits sont vérifiés dans le code, mais une citation présente dans le texte peut être insuffisante pour étayer une affirmation.
