@@ -13,7 +13,7 @@ class RagConfig:
     corpus: Path = ROOT / "data/corpus"
     chroma: Path = ROOT / "data/chroma"
     embedding: str = "ibm-granite/granite-embedding-107m-multilingual"
-    seuil: float = 0.60
+    seuil: float = 0.63
     nettoyer: bool = True
 
     def __post_init__(self) -> None:

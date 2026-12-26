@@ -30,7 +30,7 @@ def ingest(config: RagConfig, *, vider: bool = False) -> int:
     for source, passages in documents.items():
         tronques = 0
         for batch in lots(passages):
-            textes = [chunk.texte for chunk in batch]
+            textes = [f"{chunk.section}\n{chunk.texte}" for chunk in batch]
             vectors.extend(embeddings.encode(textes))
             tronques += embeddings.compter_tronques(textes)
         print(f"{source} : {len(passages)} passages, {tronques} tronqués à l'encodage.")

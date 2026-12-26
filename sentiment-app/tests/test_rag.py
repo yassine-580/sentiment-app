@@ -147,9 +147,20 @@ def test_passages_transmis_comme_donnees(construire):
 
 
 def test_citations_fabriquees(construire):
-    pipeline, _ = construire(sortie(citations=[{**BONNE_CITATION, "extrait": "fichier absent"}]))
+    invalide = sortie(citations=[{**BONNE_CITATION, "extrait": "fichier absent"}])
+    pipeline, modele = construire(invalide, invalide)
     result = pipeline.ask("Quel montage utilise le projet ?")
-    assert result.hors_corpus and result.citations_rejetees == 1 and not result.citations
+    assert result.hors_corpus and result.citations_rejetees == 2 and not result.citations
+    assert len(modele.appels) == 2
+
+
+def test_correction_citation(construire):
+    invalide = sortie(citations=[{**BONNE_CITATION, "extrait": "fichier absent"}])
+    pipeline, modele = construire(invalide, sortie())
+    result = pipeline.ask("Quel montage utilise le projet ?")
+    assert not result.hors_corpus and result.citations_rejetees == 1
+    assert result.citations[0].extrait == BONNE_CITATION["extrait"]
+    assert "fragment exact" in modele.appels[1][0][-1]["content"]
 
 
 def test_reference_source_section_obligatoires(construire):

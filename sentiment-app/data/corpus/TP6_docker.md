@@ -10,7 +10,7 @@ Docker Compose monte le dossier models en lecture seule à l’emplacement /mode
 
 ## État et réseau des services
 
-Docker vérifie l’API via GET /health. Le service ui attend l’état service_healthy de l’API avant de démarrer. Streamlit s’adresse à http://api:8000 sur le réseau interne Compose. Uvicorn écoute sur 0.0.0.0 dans le conteneur.
+Dans le réseau Compose, l’interface Streamlit appelle le serveur HTTP à l’adresse http://api:8000. La variable API_URL tient cette adresse. Le nom de service api est résolu par Compose. Le service ui attend son état service_healthy, vérifié via GET /health. Uvicorn écoute sur 0.0.0.0 dans le conteneur.
 
 ## Suivi des expériences
 

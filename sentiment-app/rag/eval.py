@@ -47,7 +47,12 @@ def evaluer(cas_tests: list[Cas], retriever: Retriever, pipeline: RagPipeline | 
         if reponse is not None:
             appels += reponse.llm_appele
             rejetees += reponse.citations_rejetees
-            detail.update(obtenu_hors=reponse.hors_corpus, citations_rejetees=reponse.citations_rejetees)
+            detail.update(
+                obtenu_hors=reponse.hors_corpus,
+                citations_rejetees=reponse.citations_rejetees,
+                reponse=reponse.reponse,
+                sources_citees=[c.source + " § " + c.section for c in reponse.citations],
+            )
             if cas.hors_corpus:
                 abstentions += reponse.hors_corpus
             elif not reponse.hors_corpus:

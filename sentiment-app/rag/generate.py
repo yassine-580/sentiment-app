@@ -47,18 +47,29 @@ class RagPipeline:
         reponse = RagAnswer(reponse=ABSTENTION, citations=[], confiance=0, hors_corpus=True)
         rejetees = 0
 
+        def controler(proposition: RagAnswer) -> str | None:
+            nonlocal rejetees
+            if proposition.hors_corpus:
+                return None
+            valides = verifier_citations(proposition.citations, retenus)
+            rejetees += len(proposition.citations) - len(valides)
+            if not valides:
+                return (
+                    "Aucun extrait n'a pu être vérifié. Recopie source, section et un fragment "
+                    "exact du texte du même passage. Si aucun passage ne répond, abstiens-toi."
+                )
+            proposition.citations = valides
+            return None
+
         if retenus:
             try:
                 proposition = ask_structured(
-                    self.client, SYSTEME, donnees_question(question, retenus),
+                    self.client, SYSTEME, donnees_question(question, retenus), verifier=controler,
                 )
             except StructuredError:
-                proposition = None
-            if proposition is not None and not proposition.hors_corpus:
-                citations = verifier_citations(proposition.citations, retenus)
-                rejetees = len(proposition.citations) - len(citations)
-                if citations:
-                    proposition.citations = citations
+                pass
+            else:
+                if not proposition.hors_corpus:
                     reponse = proposition
 
         return RagResult(

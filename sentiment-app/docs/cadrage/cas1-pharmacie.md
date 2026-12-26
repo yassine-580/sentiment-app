@@ -1,22 +1,33 @@
 # Pharmacie : alerte sur avis clients
 
-## Besoin
-L'organisation souhaite répondre à un problème concret de lecture et de tri des contenus en conservant une trace des décisions.
+## Besoin en une phrase
 
-## Utilisateurs
-Les utilisateurs sont les opérateurs responsables du suivi, ainsi que les équipes qui vérifient les résultats et escaladent les cas incertains.
+Repérer dans les avis les signalements qui demandent un suivi par l’équipe de la pharmacie.
 
-## Données
-Les entrées proviennent de textes libres et de métadonnées documentées, avec une attention particulière à la qualité et aux limites du corpus.
+## Utilisateur final
+
+Le pharmacien responsable du suivi des avis confirme le niveau de priorité et décide des suites.
 
 ## Approche retenue
+
 - [x] Règles métiers et validation humaine
 
 ## Justification
+
 Les critères (b) vérifiabilité et (d) conséquence d’une erreur justifient la supervision humaine dans un domaine sensible.
 
-## Risques et limites
-Les données ambiguës et les sorties erronées peuvent conduire à une mauvaise décision ; une vérification humaine est prévue pour les cas sensibles.
+## Données nécessaires et leur origine
 
-## Évaluation
-On évaluera la fiabilité des réponses sur un échantillon indépendant, la qualité de l'explication et le taux d'erreur des cas difficiles.
+Avis clients et règles de déclenchement validées par la pharmacie, avec retrait des identifiants au moment de constituer l’échantillon.
+
+## Métrique de succès et seuil d'acceptation
+
+Sur un jeu annoté manuellement, viser au moins 90 % de rappel pour les avis qui nécessitent un suivi.
+
+## Conséquence d'une erreur et validation humaine prévue
+
+Une alerte manquée peut retarder le traitement d’un signalement. Le pharmacien contrôle les avis ambigus avant de les classer.
+
+## Risques éthiques ou de confidentialité
+
+Un avis peut contenir des coordonnées ou des informations de santé. Anonymiser les exemples et limiter l’accès aux textes bruts.

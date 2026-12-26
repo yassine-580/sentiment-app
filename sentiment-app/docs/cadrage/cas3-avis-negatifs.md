@@ -1,22 +1,33 @@
 # Détection des avis négatifs
 
-## Besoin
-L'organisation souhaite répondre à un problème concret de lecture et de tri des contenus en conservant une trace des décisions.
+## Besoin en une phrase
 
-## Utilisateurs
-Les utilisateurs sont les opérateurs responsables du suivi, ainsi que les équipes qui vérifient les résultats et escaladent les cas incertains.
+Classer les avis clients pour aider le service après-vente à prioriser la lecture des retours négatifs.
 
-## Données
-Les entrées proviennent de textes libres et de métadonnées documentées, avec une attention particulière à la qualité et aux limites du corpus.
+## Utilisateur final
+
+L’agent du service après-vente examine les avis classés négatifs ou indéterminés et décide du suivi.
 
 ## Approche retenue
+
 - [x] Apprentissage supervisé
 
 ## Justification
+
 Les critères (a) données étiquetées et (c) coût par requête rendent possible un modèle supervisé local et reproductible.
 
-## Risques et limites
-Les données ambiguës et les sorties erronées peuvent conduire à une mauvaise décision ; une vérification humaine est prévue pour les cas sensibles.
+## Données nécessaires et leur origine
 
-## Évaluation
-On évaluera la fiabilité des réponses sur un échantillon indépendant, la qualité de l'explication et le taux d'erreur des cas difficiles.
+Avis clients annotés en positif, négatif ou indéterminé, répartis entre entraînement et test. Les identifiants clients sont retirés.
+
+## Métrique de succès et seuil d'acceptation
+
+Sur un jeu indépendant, viser un F1 macro d’au moins 0,80 et suivre séparément le rappel des avis négatifs.
+
+## Conséquence d'une erreur et validation humaine prévue
+
+Un avis négatif mal classé peut passer en fin de file. Un agent examine les avis indéterminés et les réclamations escaladées.
+
+## Risques éthiques ou de confidentialité
+
+Le modèle peut se tromper sur l’ironie ou les formulations rares. Auditer ces cas et éviter les décisions automatiques sur les clients.
