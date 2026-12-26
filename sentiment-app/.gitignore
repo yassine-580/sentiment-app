@@ -17,3 +17,7 @@ installateur/Output/
 !/models/metrics.json
 !/data/jeu_or.csv
 mlruns/
+.env.*
+!.env.example
+!.env.rag.example
+/data/chroma/

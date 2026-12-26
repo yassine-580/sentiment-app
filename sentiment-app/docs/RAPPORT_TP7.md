@@ -1,0 +1,62 @@
+# TP7 — Assistant de cours avec un RAG local
+
+Yassine Benkassou · Développement et déploiement d’applications intelligentes
+
+## Exécuter le TP sur Windows
+
+Depuis `sentiment-app/`, dans PowerShell avec l’environnement Python du projet activé.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-rag.txt
+ollama pull qwen2.5:3b
+python -c "from sentence_transformers import SentenceTransformer as S; m=S('ibm-granite/granite-embedding-107m-multilingual'); print(m.get_sentence_embedding_dimension())"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+Add-Content .env ""
+Get-Content .env.rag.example | Add-Content .env
+python verif_tp7.py
+python -m src.train
+python -m rag.ingest
+python -m rag.ingest
+uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Ajouter les paramètres RAG à `.env` une seule fois. Si Ollama n’est pas lancé, démarrer son application Windows ou lancer `ollama serve`. En cas de mémoire insuffisante, installer `llama3.2:1b` avec Ollama et modifier `LLM_MODEL`. Le TP7 tourne en dehors de Compose. On peut arrêter le Compose du TP6 avant de réutiliser son port 8000. Pour n’exposer que le RAG, lancer `uvicorn api.rag_main:app --host 127.0.0.1 --port 8000`.
+
+Dans un deuxième terminal, depuis le projet.
+
+```powershell
+. .\outils_tp7.ps1
+Get-RagStats
+Ask-Rag "Quelle commande télécharge le modèle de langage Qwen ?" -Tp TP7 -Brut
+Ask-Rag "Quelle est la capitale de l'Australie ?" -Brut
+```
+
+Les deux routes sont visibles dans Swagger à <http://127.0.0.1:8000/docs>. Le champ `llm_appele` indique si des passages ont franchi le seuil et `citations_rejetees` compte les extraits que le code n’a pas pu vérifier. Redémarrer l’API après ingestion ou modification de la configuration.
+
+## Analyse et évaluation
+
+```powershell
+python -m scripts.t1_appel
+python -m scripts.t2_json
+python -m scripts.t3_similarites
+python -m scripts.t5_recherche "Quelle commande télécharge le modèle de langage ?" TP7
+python -m rag.eval --recherche
+python -m rag.eval
+python -m pytest -q tests/test_rag.py
+```
+
+Le corpus contient 14 passages répartis dans trois fiches de révision synthétisant les TP 5 à 7. Le jeu de 17 questions comprend 11 questions issues du corpus et 6 hors sujet. `--recherche` mesure le rappel et les scores extrêmes. L’évaluation complète mesure aussi la justesse des références, la présence des mots-clés et l’abstention. Si les scores du cours et hors corpus se chevauchent, choisir un seuil qui ne filtre pas les questions utiles sur cet échantillon, puis évaluer le rôle des citations et de la consigne. La valeur initiale est `0.60`.
+
+## Résultats vérifiés
+
+Les tests contrôlent le découpage, le contrat API, la correction JSON avec un maximum de deux tentatives, la vérification des références, le filtrage par TP et l’abstention. Le test Chroma emploie un répertoire temporaire et des vecteurs contrôlés. Les vérifications locales avec Granite et Ollama demandent les poids du modèle et le service Ollama.
+
+## Questions
+
+1. **Modèle local.** Le téléchargement initial utilise Internet. Ensuite le client pointe vers une adresse de boucle locale, désactive les proxys et les redirections, et lit les embeddings depuis le cache. Un service hébergé recevrait les requêtes et les passages transmis, avec une politique et un lieu de traitement propres au prestataire.
+2. **JSON.** Pydantic vérifie la forme, les champs obligatoires, les bornes et la cohérence de l’abstention. La seconde tentative reçoit les erreurs de validation. Limiter à deux tentatives borne leur coût et leur latence.
+3. **Seuil.** Une question hors corpus peut obtenir une forte similarité par le vocabulaire. Il faut mesurer le chevauchement des scores et contrôler aussi les extraits utilisés.
+4. **Documents non fiables.** Les commentaires HTML sont retirés avant l’indexation. Le texte visible reste dans les documents et est présenté comme donnée au modèle. L’accès au corpus est limité aux documents approuvés. Le test défensif vérifie ces propriétés et le refus des citations fabriquées.
+5. **Confidentialité.** Questions, extraits et vecteurs restent sur le poste. L’index Chroma est local et sa télémétrie désactivée. Les extraits sont vérifiés dans le code, mais une citation présente dans le texte peut être insuffisante pour étayer une affirmation.

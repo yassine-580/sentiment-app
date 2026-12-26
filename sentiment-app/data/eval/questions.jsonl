@@ -1,0 +1,17 @@
+{"question":"Comment Streamlit envoie-t-il un avis à l’API ?","sources":{"TP5_interface.md":["Communication avec l’API"]},"mots_cles":["POST","/predict"],"hors_corpus":false}
+{"question":"Que renvoie le classifieur quand sa confiance est trop faible ?","sources":{"TP5_interface.md":["Abstention du classifieur"]},"mots_cles":["INDETERMINE"],"hors_corpus":false}
+{"question":"Quelle colonne doit contenir le fichier CSV chargé dans Streamlit ?","sources":{"TP5_interface.md":["Avis en lot"]},"mots_cles":["text"],"hors_corpus":false}
+{"question":"Quel changement de fichier invalide la couche pip de l’image Docker ?","sources":{"TP6_docker.md":["Cache de construction"]},"mots_cles":["requirements-api.txt"],"hors_corpus":false}
+{"question":"Où le modèle de sentiment est-il monté dans le conteneur ?","sources":{"TP6_docker.md":["Modèle en lecture seule"]},"mots_cles":["/models","lecture seule"],"hors_corpus":false}
+{"question":"Quelle adresse l’interface Streamlit utilise-t-elle dans le réseau Compose ?","sources":{"TP6_docker.md":["État et réseau des services"]},"mots_cles":["http://api:8000"],"hors_corpus":false}
+{"question":"Comment démarrer le service MLflow facultatif avec Compose ?","sources":{"TP6_docker.md":["Suivi des expériences"]},"mots_cles":["--profile tracking"],"hors_corpus":false}
+{"question":"Quelle commande télécharge le modèle de langage Qwen pour Ollama ?","sources":{"TP7_rag.md":["Télécharger le modèle de langage"]},"mots_cles":["ollama pull qwen2.5:3b"],"hors_corpus":false}
+{"question":"Combien de mots contient une fenêtre de découpage et son chevauchement ?","sources":{"TP7_rag.md":["Embeddings et découpage"]},"mots_cles":["150","20"],"hors_corpus":false}
+{"question":"Comment le code vérifie-t-il une citation du modèle ?","sources":{"TP7_rag.md":["Citations et abstention"]},"mots_cles":["source","section","extrait"],"hors_corpus":false}
+{"question":"Quelle est la capitale de l’Australie ?","sources":{},"mots_cles":[],"hors_corpus":true}
+{"question":"Qui a écrit Le Père Goriot ?","sources":{},"mots_cles":[],"hors_corpus":true}
+{"question":"Où trouver l’historique des vols de Casablanca vers Nice ?","sources":{},"mots_cles":[],"hors_corpus":true}
+{"question":"Quelle commande permet de sauvegarder un serveur PostgreSQL ?","sources":{},"mots_cles":[],"hors_corpus":true}
+{"question":"Comment calculer les intérêts d’un prêt à taux fixe ?","sources":{},"mots_cles":[],"hors_corpus":true}
+{"question":"Quelle commande évalue la recherche sans appeler le modèle de langage ?","sources":{"TP7_rag.md":["Évaluation du RAG"]},"mots_cles":["python -m rag.eval --recherche"],"hors_corpus":false}
+{"question":"Combien de blocs contient le réseau neuronal ResNet-50 ?","sources":{},"mots_cles":[],"hors_corpus":true}

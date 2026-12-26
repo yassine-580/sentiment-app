@@ -1,0 +1,7 @@
+# Installer torch CPU avant ce fichier (voir docs/RAPPORT_TP7.md).
+chromadb==0.6.3
+sentence-transformers>=3.2,<4
+transformers>=4.48,<5
+python-dotenv>=1,<2
+httpx>=0.27,<1
+pydantic>=2.9,<3
