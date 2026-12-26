@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'sentiment-app/**'
+      - '!sentiment-app/docs/**'
       - '.github/workflows/tp6-tp7.yml'
   workflow_dispatch:
 
@@ -30,7 +31,16 @@ jobs:
       - run: python -m src.train
       - run: python -m pytest -q tests/test_api.py tests/test_tp6_conformite.py tests/test_integration.py tests/test_client.py
       - run: python scripts/smoke_test.py --timeout 240
-      - run: docker image ls sentiment-api
+      - name: Mesurer les reconstructions et les tailles des images
+        run: |
+          trap 'git restore -- api/main.py' EXIT
+          docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+          docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+          printf '\n# Mesure du cache Docker en CI\n' >> api/main.py
+          /usr/bin/time -f 'Rebuild v1 : %e s' docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+          /usr/bin/time -f 'Rebuild v2 : %e s' docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+          /usr/bin/time -f 'Rebuild v3 : %e s' docker build --progress=plain -t sentiment-api:tp6 .
+          docker image ls sentiment-api
 
   tp7:
     runs-on: ubuntu-latest

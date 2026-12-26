@@ -39,9 +39,11 @@ Pour chronométrer le cache, construire chaque version une première fois. Ajout
 
 | Vérification | Résultat observé |
 | --- | --- |
-| Validation de la configuration Compose | Vérifiée par les tests de conformité |
-| Réception Docker, taille et temps de reconstruction | Moteur Docker inaccessible dans la session locale |
-| Message Docker | `permission denied while trying to connect to the docker API` |
+| API, conformité Compose, intégration et client HTTP | 37 tests réussis |
+| Réception Docker | 9/9, API et Streamlit en état healthy, UID 10001 |
+| Image finale | 628 Mo sur disque et 146 Mo de contenu, selon `docker image ls` |
+
+Mesures effectuées sur le runner Ubuntu. [Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51929100201/job/160553775399).
 
 ## Questions
 
