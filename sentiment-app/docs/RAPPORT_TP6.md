@@ -41,14 +41,23 @@ Pour chronométrer le cache, construire chaque version une première fois. Ajout
 | --- | --- |
 | API, conformité Compose, intégration et client HTTP | 37 tests réussis |
 | Réception Docker | 9/9, API et Streamlit en état healthy, UID 10001 |
-| Image finale | 628 Mo sur disque et 146 Mo de contenu, selon `docker image ls` |
+| Rebuild après modification de `api/main.py` | 29,73 s pour v1, 1,23 s pour v2 et 0,44 s pour v3 |
+| Couche `pip install` | Réexécutée pour v1 et marquée `CACHED` pour v2 et v3 |
 
-Mesures effectuées sur le runner Ubuntu. [Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51929100201/job/160553775399).
+Tailles affichées par `docker image ls` sur le runner Ubuntu.
+
+| Version | Sur disque | Taille du contenu |
+| --- | ---: | ---: |
+| v1 | 791 Mo | 227 Mo |
+| v2 | 611 Mo | 142 Mo |
+| v3 | 628 Mo | 146 Mo |
+
+[Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51929442605/job/160554881166).
 
 ## Questions
 
 1. **Cache.** En v1, un changement du code modifie la couche `COPY . .` et invalide l’installation suivante. La v2 copie les dépendances avant le code, donc le même changement conserve la couche pip. Modifier `requirements-api.txt` invalide cette couche.
 2. **Réseau.** Uvicorn écoute sur toutes les interfaces du conteneur pour recevoir les connexions sur le port publié. Sur le réseau Compose, Streamlit adresse l’API par le nom `api`; son propre `localhost` désigne le conteneur Streamlit.
-3. **Construction multi-étapes.** La v3 ne transfère que l’environnement Python construit. Les paquets Python et leurs bibliothèques natives restent présents et peuvent dominer la taille finale. Le gain augmente quand le builder contient des compilateurs ou des en-têtes qui sont absents de l’image finale.
+3. **Construction multi-étapes.** La v3 occupe 17 Mo de plus sur disque que la v2. Elle ne transfère que l’environnement Python construit. Les paquets Python et leurs bibliothèques natives restent présents et peuvent dominer la taille finale. Le gain augmente quand le builder contient des compilateurs ou des en-têtes qui sont absents de l’image finale.
 4. **Modèle en volume.** Le modèle peut être remplacé séparément et les images distribuées restent sans poids. Le déploiement doit en revanche fournir le fichier attendu et le contrôler séparément pour garantir une version reproductible. Une image incluant les poids convient à un déploiement autonome qui doit promouvoir l’application et son modèle comme une seule version.
 5. **Contexte et secrets.** Envoyer tout le dossier ralentit le transfert au moteur et peut embarquer `.env` dans une couche. Les valeurs sensibles se fournissent à l’exécution via un secret de l’orchestrateur. Compose transmet ici uniquement les paramètres explicitement configurés et publie les ports sur l’interface locale.

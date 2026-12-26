@@ -51,7 +51,18 @@ Le corpus contient 14 passages répartis dans trois fiches de révision synthét
 
 ## Résultats vérifiés
 
-Les tests contrôlent le découpage, le contrat API, la correction JSON avec un maximum de deux tentatives, la vérification des références, le filtrage par TP et l’abstention. Le test Chroma emploie un répertoire temporaire et des vecteurs contrôlés. Les vérifications locales avec Granite et Ollama demandent les poids du modèle et le service Ollama.
+La suite RAG réussit les 26 tests sur le runner Ubuntu, dont la persistance et la mise à jour d’un index Chroma réel. Granite produit des embeddings de 384 dimensions. Deux ingestions successives aboutissent à 14 passages, avec zéro troncature à l’encodage.
+
+| Indicateur | Mesuré | Cible du TP |
+| --- | ---: | ---: |
+| Rappel@4 sur les questions du cours | 10/11 (90,9 %) | — |
+| Exactitude des citations | 8/11 (72,7 %) | 80 % |
+| Fidélité aux mots-clés | 7/11 (63,6 %) | 70 % |
+| Abstention hors corpus | 6/6 (100 %) | 80 % |
+
+Sur ces 17 questions, le plus petit score de tête pour une question du cours vaut `0,6977` et le plus grand score hors sujet vaut `0,5995`. Le seuil de `0,60` est conservé après mesure et laisse les 11 questions du cours atteindre Ollama. Cet écart est propre au jeu testé.
+
+La section qui contient l’adresse interne de Streamlit ne figure pas parmi les quatre passages du cas correspondant. Deux citations ont été rejetées, pour la question sur Streamlit et celle sur la vérification des citations. Le modèle s’est aussi abstenu sur la question relative à la couche pip, bien qu’un passage attendu ait été retrouvé. [Journal GitHub Actions](https://github.com/yassine-580/sentiment-app/actions/runs/51929100201/job/160553775708).
 
 ## Questions
 
